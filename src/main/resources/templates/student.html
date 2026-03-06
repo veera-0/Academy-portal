@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcademyPortal | Student</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/form.css}">
+    <link rel="stylesheet" th:href="@{/module.css}">
+</head>
+<body>
+    <header>
+        <a href="/AcademyPortal/"><h1>AcademyPortal</h1></a>
+        <div>
+            <a th:href="${modulePath}">Modules</a>
+            <a th:href="${enrolledPath}">Enrolled Modules</a>
+            <a th:href="${reportPath}">Reports</a>
+            <a href="/AcademyPortal/logout">LogOut</a>
+        </div>
+    </header>
+ 
+    <main>
+        <section id="module" th:if="${modules}">
+            <div th:each="module : ${modules}" class="module">
+                <img src="#" alt="module logo">
+                <div class="moduleHead">
+                    <p>Module Name </p>
+                    <p>Module Duration </p>
+                    <p>Module Description </p>
+                </div>
+                <div class="moduleBody">
+                    <p th:text="${module.moduleName}"></p>
+                    <p th:text="${module.moduleDuration}"></p>
+                    <p th:text="${module.moduleDescription}"> </p>
+                </div>
+                <a th:href="${module.moduleId}" class="enroll">Enroll</a>
+            </div>
+        </section>
+        <section th:if="${enrolledModules}">
+            <div th:each="module : ${enrolledModules}" class="module">
+                <img src="#" alt="module logo">
+                <div class="moduleHead">
+                    <p>Module Name </p>
+                    <p>Module Duration </p>
+                    <p>Module Description </p>
+                </div>
+                <div class="moduleBody">
+                    <p th:text="${module.moduleName}"></p>
+                    <p th:text="${module.moduleDuration}"></p>
+                    <p th:text="${module.moduleDescription}"> </p>
+                </div>
+            </div>
+        </section>
+ 
+        <section th:if="${reports}">
+            <a th:href="${reportPath}" id="addReport" >+ Add Report</a>
+            <div th:each="report : ${reports}" >
+                <table>
+                    <tr><td>Student Name</td><td>:</td><td th:text="${report.getStudent().getName()}"></td></tr>
+                    <tr><td>Module Name</td><td>:</td><td th:text="${report.getReportModule().getModuleName()}"></td></tr>
+                    <tr><td>Batch Name</td><td>:</td><td th:text="${report.getReportBatch().getBatchName()}"></td></tr>
+                    <tr><td>Faculty Name</td><td>:</td><td th:text="${report.getReportFaculty().getFullName()}"></td></tr>
+                    <tr><td>Faculty Rating</td><td>:</td><td th:text="${report.getRating()}"></td></tr>
+                </table>
+            </div>
+        </section>
+        <section th:if="${reportForm}">
+            <form action="/AcademyPortal/report/saveReport" method="post" th:if="${student}" th:object="${reportObj}">
+                <select name="studentId" hidden>
+                    <option th:value="${student.getAssociateId()}" selected></option>
+                </select>
+                <select name="moduleId"  required>
+                    <option value="0">Select Module</option>
+                    <option th:each="module : ${student.getModules()}" th:value="${module.getModuleId()}" th:text="${module.getModuleName()}" ></option>
+                </select>
+                <select name="batchId" required>
+                    <option value="0">Select Batch</option>
+                    <option th:each="batch : ${batches}" th:value="${batch.getBatchId}" th:text="${batch.getBatchName()}"></option>
+                </select>
+                <input type="number" name="rating" th:field="*{rating}">
+                <input type="submit" value="Submit Report">
+            </form>
+        </section>
+    </main>
+</body>
+    <script>
+        var enrolls = document.querySelectorAll(".enroll");
+        enrolls.forEach(enroll=>{
+            enroll.href+="/enroll";
+        })
+        var addReport = document.querySelector("#addReport");
+        addReport.href+="/reportForm";
+   
+    </script>
+</html>

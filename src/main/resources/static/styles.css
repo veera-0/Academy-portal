@@ -1,0 +1,35 @@
+@charset "ISO-8859-1";
+ 
+body{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Salsa', cursive;
+}
+h1{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+header{
+    display:flex;
+    height:9vh;
+    justify-content:space-between;
+    padding:10px 50px;
+    box-sizing:border-box;
+    align-items:center;
+    background:white;
+}
+ 
+a{
+    text-decoration:none;
+    letter-spacing:1px;
+    margin:0 15px;
+    color:black;
+}
+main{
+    height:91vh;
+    width:100vw;
+    display:grid;
+    place-items: center;
+}

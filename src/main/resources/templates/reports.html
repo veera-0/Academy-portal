@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Reports</title>
+</head>
+
+<body>
+	<h1>Reports</h1>
+	<table border="1">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Faculty Name</th>
+				<th>Report Title</th>
+				<th>Report Details</th>
+			</tr>
+		</thead>
+		<tbody>
+			<th:block th:each="report : ${reports}">
+				<tr>
+					<td th:text="${report.id}"></td>
+					<td th:text="${report.facultyName}"></td>
+					<td th:text="${report.reportTitle}"></td>
+					<td th:text="${report.reportDetails}"></td>
+				</tr>
+			</th:block>
+		</tbody>
+	</table>
+</body>
+
+</html>

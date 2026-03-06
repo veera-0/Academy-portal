@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Academy Portal | Home</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Salsa&display=swap" rel="stylesheet">
+	<link rel="stylesheet" th:href="@{/styles.css}">
+	<link rel="stylesheet" th:href="@{/form.css}">
+</head>
+
+<body>
+	<header>
+		<a href="/AcademyPortal/">
+			<h1>AcademyPortal</h1>
+		</a>
+		<div>
+			<a href="/AcademyPortal/login">Login</a>
+			<a href="/AcademyPortal/student/registrationForm">Student Registration</a>
+		</div>
+	</header>
+	<main>
+		<section id="module" th:if="${modules}">
+			<div th:each="module : ${modules}" class="module">
+				<img src="#" alt="module logo">
+				<div class="moduleHead">
+					<p>Module Name </p>
+					<p>Module Duration </p>
+					<p>Module Description </p>
+				</div>
+				<div class="moduleBody">
+					<p th:text="${module.moduleName}"></p>
+					<p th:text="${module.moduleDuration}"></p>
+					<p th:text="${module.moduleDescription}"> </p>
+				</div>
+			</div>
+		</section>
+	</main>
+</body>
+
+</html>

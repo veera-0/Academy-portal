@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcademyPortal | Faculty</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/form.css}">
+    <link rel="stylesheet" th:href="@{/module.css}">
+</head>
+<body>
+   
+    <header>
+        <a href="/AcademyPortal/"><h1>AcademyPortal</h1></a>
+        <div>
+            <a th:href="${myModulesPath}">My Modules</a>          
+            <a href="/AcademyPortal/faculty/reports">Report</a>
+            <a href="/AcademyPortal/logout">LogOut</a>
+        </div>
+    </header>
+    <main>
+        <section id="module" th:if="${myModules}">
+            <div th:each="module : ${myModules}" class="module">
+                <img src="#" alt="module logo">
+                <div class="moduleHead">
+                    <p>Module Name </p>
+                    <p>Module Duration </p>
+                    <p>Module Description </p>
+                </div>
+                <div class="moduleBody">
+                    <p th:text="${module.moduleName}"></p>
+                    <p th:text="${module.moduleDuration}"></p>
+                    <p th:text="${module.moduleDescription}"> </p>
+                </div>
+            </div>
+        </section>
+ 
+        <section th:if="${reports}">
+            <div th:each="report : ${reports}" >
+                <table>
+                    <tr><td>Student Name</td><td>:</td><td th:text="${report.getStudent().getName()}"></td></tr>
+                    <tr><td>Module Name</td><td>:</td><td th:text="${report.getReportModule().getModuleName()}"></td></tr>
+                    <tr><td>Batch Name</td><td>:</td><td th:text="${report.getReportBatch().getBatchName()}"></td></tr>
+                    <tr><td>Faculty Name</td><td>:</td><td th:text="${report.getReportFaculty().getFullName()}"></td></tr>
+                    <tr><td>Faculty Rating</td><td>:</td><td th:text="${report.getRating()}"></td></tr>
+                </table>
+            </div>
+        </section>
+ 
+    </main>
+ 
+</body>
+</html>

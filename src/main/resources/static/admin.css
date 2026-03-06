@@ -1,0 +1,60 @@
+@charset "ISO-8859-1";
+main{
+    margin:0;
+    padding:10px;
+    box-sizing: border-box;
+    display:grid;
+    place-content: center;
+}
+#module{
+    width:fit-content;
+    display:flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+ 
+.module{
+    display:flex;
+    width: fit-content;
+    padding:10px;
+    margin:10px 0;
+    box-sizing: border-box;
+    background:rgba(255, 255, 255,0.4);
+    backdrop-filter: blur(10px);
+    border-radius:10px;
+}
+ 
+.moduleHead{
+    width:150px;
+}
+.moduleBody p{
+    width:260px;
+}
+ 
+ 
+/* Faculty Section */
+ 
+.faculty, .information{
+    display:flex;
+    width:800px;
+    flex-wrap: wrap;
+    padding:0 10px;
+    height:fit-content;
+    box-sizing: border-box;
+    background:green;
+}
+.faculty{
+    align-items:center;
+    width:fit-content;
+    height:fit-content;
+    background: red;
+}
+img{
+    width:200px;
+    height: 100%;
+}
+.info{
+    width:220px;
+    margin:10px;
+    font-size: 14px;
+}

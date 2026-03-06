@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head xmlns:th="http://www.thymeleaf.org">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcademyPortal | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Salsa&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="stylesheet" th:href="@{/admin.css}">
+    <link rel="stylesheet" th:href="@{/module.css}">
+    <link rel="stylesheet" th:href="@{/form.css}">
+    <style>
+        #facultyForm{
+            display: flex;
+            justify-content: space-between;
+            width:650px;
+            flex-wrap: wrap;
+        }
+        fieldset{
+            width:650px;
+        }
+        input[type="submit"]{
+            margin:30px auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/AcademyPortal/"><h1>AcademyPortal</h1></a>
+        <div>
+            <a href="/AcademyPortal/admin/requests">Requests</a>
+            <a href="/AcademyPortal/admin/module">Modules</a>
+            <a href="/AcademyPortal/admin/faculty">Faculty</a>            
+            <a href="/AcademyPortal/admin/reports">Report</a>
+            <a href="/AcademyPortal/logout">LogOut</a>
+        </div>
+    </header>
+    <main>
+ 
+        <section th:if="${pendingRequests}">
+            <form th:each="request : ${pendingRequests}" action="/AcademyPortal/admin/allocateBatch" method="post" th:object="${allocateObj}">
+                <input type="number" name="requestId" th:value="${request.getRequestId()}" readonly>
+                <input type="text" name="moduleName" th:value="${request.getModule().getModuleName()} " readonly>
+                <input type="number" name="moduleId" th:value="${request.getModule().getModuleId()}" hidden>
+                <input type="text" name="studentName" th:value="${request.getStudent().getFirstName()}" readonly>
+                <input type="number" name="studentId" th:value="${request.getStudent().getAssociateId()}" hidden>
+                <select name="batch" th:field="*{batch}">
+                    <option value="0">Select Batch</option>
+                    <option th:each="batch : ${request.getModule().getBatches()}" th:value="${batch.getBatchId()}" th:text="${batch.getBatchName()}"></option>
+                </select>
+                <input type="submit" value="Allocate Batch">
+            </form>
+        </section>
+ 
+   
+        <section id="module" th:if="${modules}">
+            <a class="navBtn" href="/AcademyPortal/module/registrationForm">+ Add Modules</a>
+            <div th:each="module : ${modules}" class="module">
+                <img src="#" alt="module logo">
+                <div class="moduleHead">
+                    <p>Module Name </p>
+                    <p>Module Duration </p>
+                    <p>Module Description </p>
+                </div>
+                <div class="moduleBody">
+                    <p th:text="${module.moduleName}"></p>
+                    <p th:text="${module.moduleDuration}"></p>
+                    <p th:text="${module.moduleDescription}"> </p>
+                </div>
+                <a th:href="${module.moduleId}" class="addBatch">+ Add Batch</a>
+            </div>
+        </section>
+        <section th:if="${moduleRegistration}">
+            <form action="/AcademyPortal/module/register" th:object="${module}" method="post">
+                <input type="text" name="moduleName" th:field="*{moduleName}" placeholder="Enter Module Name">
+                <input type="number" name="moduleDuration" th:field="*{moduleDuration}" placeholder="Enter Module Duration [Hrs]">
+                <input type="text" name="moduleDescription" th:field="*{moduleDescription}" placeholder="Describe the Module">
+ 
+                <input type="submit" value="Register Module">
+            </form>
+        </section>
+       
+       
+        <section th:if="${batches}">
+            <div th:each="batch : ${batches}" >
+                <table>
+                    <tr><td>Batch Id</td><td>:</td><td th:text="${batch.batchId}"></td></tr>
+                    <tr><td>Batch Name</td><td>:</td><td th:text="${batch.batchName}"></td></tr>
+                    <tr><td>Hours Per Day</td><td>:</td><td th:text="${batch.hoursPerDay}"></td></tr>
+                </table>
+            </div>
+        </section>
+        <section th:if="${batchRegistration}">
+            <form action="./registerBatch" th:object="${batchObj}" method="post">
+                <input type="text" name="moduleId" value="${moduleId}" th:field="*{module.ModuleId}" hidden>
+                <input type="text" name="batchName" th:field="*{batchName}" placeholder="Enter Batch Name">
+                <input type="number" name="hoursPerDay" placeholder="No Of Hours a Day" th:field="*{hoursPerDay}">
+                <input type="submit" value="Add Batch">
+            </form>
+        </section>
+ 
+       
+ 
+        <section th:if="${faculties}">
+            <a class="navBtn" href="/AcademyPortal/faculty/registrationForm">+ Add Faculty</a>
+            <div class="faculty" th:each="faculty : ${faculties}">
+                <img th:src="@{/professor.png}" alt="">
+                <tr><td>Faculty Id</td><td>:</td><td th:text="${faculty.facultyId}"></td></tr>
+                <tr><td>Name</td><td>:</td><td th:text="${faculty.fullName}"></td></tr>
+                <tr><td>Username</td><td>:</td><td th:text=" ${faculty.userName}"></td></tr>
+                <tr><td>Email Id</td><td>:</td><td th:text=" ${faculty.email}"></td></tr>
+                <tr><td>Contact No.</td><td>:</td><td th:text=" ${faculty.contactNum}"></td></tr>
+                <tr><td>Gender</td><td>:</td><td th:text=" ${faculty.gender}"></td></tr>
+                <tr><td>Date Of Joining</td><td>:</td><td th:text=" ${faculty.dateOfJoin}"></td></tr>
+            </div>
+        </section>
+       
+        <section th:if="${facultyRegistration}">
+            <form id="facultyForm" action="/AcademyPortal/faculty/register" th:object="${facultyObj}" method="POST">
+                <div class="alert alert-success" th:if="${success}">
+                    <p>You have been registered.</p>
+                </div>
+                <div class="alert alert-error" th:if="${error}">
+                    <p>Check the data, Faculty cannot be registered.</p>
+                </div>
+                <input  type="text" name="fullname" th:field="*{fullName}"
+                        placeholder="Enter Full Name" required/>
+ 
+                <input  type="text" name="email" th:field="*{email}"
+                        placeholder="Enter Email" required/>
+       
+                <select name="gender" th:field="*{gender}" required>
+                    <option value='O' readonly>Select Gender</option>
+                    <option value='M'>Male</option>
+                    <option value='F'>Female</option>
+                </select>
+               
+                <input  type="text" name="phone" th:field="*{contactNum}"
+                        placeholder="Enter Phone Number" required/>
+           
+                <input type="text" name="userName" th:field="*{userName}" placeholder="Enter UserName" >
+                <input  type="password" name="password" th:field="*{password}" placeholder="Enter Password" required/>
+                <input type="password" name="confirmPassword" placeholder="Confirm Password" required/>
+                <input type="date" name="date" th:field="*{dateOfJoin}" placeholder="Date Of Joining" required/>
+                <fieldset>
+                    <legend>Select Module</legend>
+                    <div th:each="module : ${availableModules}">
+                        <input type="checkbox" name="modules[]" th:value=${module.moduleId}
+                        th:field="*{modules}"><p th:text="${module.moduleName}"></p>
+                    </div>
+                </fieldset>
+                <input type="submit" value="Register Faculty">
+            </form>
+        </section>
+       
+ 
+        <section th:if="${reports}">
+            <a th:href="${reportPath}" id="addReport" >+ Add Report</a>
+            <div th:each="report : ${reports}" >
+                <table>
+                    <tr><td>Student Name</td><td>:</td><td th:text="${report.getStudent().getName()}"></td></tr>
+                    <tr><td>Module Name</td><td>:</td><td th:text="${report.getReportModule().getModuleName()}"></td></tr>
+                    <tr><td>Batch Name</td><td>:</td><td th:text="${report.getReportBatch().getBatchName()}"></td></tr>
+                    <tr><td>Faculty Name</td><td>:</td><td th:text="${report.getReportFaculty().getFullName()}"></td></tr>
+                    <tr><td>Faculty Rating</td><td>:</td><td th:text="${report.getRating()}"></td></tr>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+    <script th:src="@{/admin.js}"></script>
+    <script>
+        var addBatchs = document.querySelectorAll(".addBatch");
+        addBatchs.forEach(batch=>{
+            batch.href+="/batchRegistrationForm";
+        })
+       
+    </script>
+</html>
